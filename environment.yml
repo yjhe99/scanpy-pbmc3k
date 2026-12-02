@@ -1,0 +1,21 @@
+name: scell
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  # core single-cell stack
+  - scanpy
+  - anndata
+  - python-igraph
+  - leidenalg        # Leiden clustering
+  - scikit-misc      # needed for flavor="seurat_v3" highly-variable genes
+  - pooch            # downloads example datasets (e.g. PBMC 3k)
+  # general data / plotting
+  - numpy
+  - pandas
+  - matplotlib
+  - seaborn
+  # notebooks
+  - jupyterlab
+  - ipykernel
