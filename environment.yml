@@ -1,16 +1,19 @@
 name: scell
 channels:
   - conda-forge
+  - bioconda
   - nodefaults
 dependencies:
-  - python=3.11
+  - python=3.13
   # core single-cell stack
-  - scanpy
+  - scanpy>=1.13     # older Scanpy breaks with scikit-learn 1.9+ (getnnz error)
   - anndata
   - python-igraph
   - leidenalg        # Leiden clustering
   - scikit-misc      # needed for flavor="seurat_v3" highly-variable genes
   - pooch            # downloads example datasets (e.g. PBMC 3k)
+  - scikit-image     # Scrublet's automatic doublet-score threshold
+  - harmonypy        # Harmony integration (from bioconda)
   # general data / plotting
   - numpy
   - pandas
